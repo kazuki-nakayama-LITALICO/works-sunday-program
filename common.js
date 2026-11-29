@@ -32,8 +32,9 @@ const AI_LINKS = [
   { name: 'Gemini', url: 'https://gemini.google.com/' }
 ];
 
-// 「ChatGPTを開く」「Geminiを開く」ボタンと、タブ移動の案内を作る
-function aiOpenLinks() {
+// 「ChatGPTを開く」「Geminiを開く」ボタンと、タブ移動の案内を作る。
+// mobile を true にすると、PC向けの案内（新しいタブ・共用PCのログアウト）は出さない
+function aiOpenLinks({ mobile = false } = {}) {
   const box = el('div', 'ai-open');
   const row = el('div', 'ai-open-row');
   AI_LINKS.forEach(a => {
@@ -43,11 +44,13 @@ function aiOpenLinks() {
     link.rel = 'noopener noreferrer';
     row.appendChild(link);
   });
-  box.append(
-    row,
-    el('p', 'ai-open-note', '新しいタブで開きます。貼り付けて送信したら、このページに戻らなくても大丈夫です。'),
-    logoutNote()
-  );
+  box.append(row);
+  if (!mobile) {
+    box.append(
+      el('p', 'ai-open-note', '新しいタブで開きます。貼り付けて送信したら、このページに戻らなくても大丈夫です。'),
+      logoutNote()
+    );
+  }
   return box;
 }
 

@@ -39,7 +39,7 @@ copyBtn.addEventListener('click', async () => {
     status.textContent = '次は、AIを開いて貼り付けてください。';
     status.className = 'status success';
     manualBox.hidden = true;
-    aiArea.appendChild(aiOpenLinks());
+    aiArea.appendChild(aiOpenLinks({ mobile: true }));
   } else {
     status.textContent = '自動コピーが使えません。下の文章からコピーしてください。';
     status.className = 'status';
